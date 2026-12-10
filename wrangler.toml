@@ -1,0 +1,16 @@
+name = "hcf-status-service"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ORG_NAME = "higher-category-formalization"
+HUB_REPO = "synthetic-and-analytic-higher-categories"
+
+[[durable_objects.bindings]]
+name = "STATUS_BOARD"
+class_name = "StatusBoard"
+
+# SQLite-backed Durable Objects work on Cloudflare Workers Free & Paid plans.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["StatusBoard"]
